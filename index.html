@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="scroll-behavior: smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,8 @@ a{color:#9E2B25}a:hover{color:#701C18}
 .s input,.s select,.s textarea{font:inherit;color:#161616;background:transparent;border:0;border-bottom:1px solid #8A8A84;border-radius:0;padding:10px 2px;min-height:46px;box-sizing:border-box;width:100%}
 .s input:focus,.s select:focus,.s textarea:focus{outline:none;border-bottom:2px solid #9E2B25}
 .s label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4A4A45}
+.req{color:#9E2B25}
+.s input:invalid:not(:placeholder-shown){border-bottom-color:#9E2B25}
 </style>
 </head>
 <body>
@@ -26,7 +28,7 @@ a{color:#9E2B25}a:hover{color:#701C18}
 </nav>
 </header>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 80px">
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 80px">
 <p style="margin: 0 0 20px; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9E2B25">Traditional Thai massage · at your home</p>
 <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -1px; max-width: 1050px">Thai massage for the shoulders that carried <em>your whole week.</em></h1>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; margin-top: 48px">
@@ -43,6 +45,8 @@ a{color:#9E2B25}a:hover{color:#701C18}
 <div><dt style="font-weight: 700">The elephant walk</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">Slow, rhythmic palm and thumb pressure along the sen lines, with assisted stretches.</dd></div>
 <div><dt style="font-weight: 700">At your home in Singapore</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">Weekends, and some weekday evenings after 7 pm.</dd></div>
 </dl>
+
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
 </section>
 
 <section id="s-style" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
@@ -52,6 +56,8 @@ a{color:#9E2B25}a:hover{color:#701C18}
 <p style="margin: 0 0 12px">It is done fully clothed and without oil. Instead of rubbing the skin, I use my body weight through palms, thumbs, forearms, knees and feet, moving in a steady rhythm from your feet to your head.</p>
 <p style="margin: 0">Often called "lazy person's yoga", it leaves the body looser and the mind quieter — you simply breathe and let go.</p>
 </div>
+
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
 </section>
 
 <section id="s-2" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
@@ -64,6 +70,8 @@ a{color:#9E2B25}a:hover{color:#701C18}
 </ol>
 <p style="margin: 0; color: #4A4A45">There is no fee and no fixed price, and you never pay me. I'm a certified Thai massage practitioner doing this for charity and to keep growing in the work — for me, the reward is knowing you truly rested.</p>
 </div>
+
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
 </section>
 
 <section id="s-3" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
@@ -71,28 +79,42 @@ a{color:#9E2B25}a:hover{color:#701C18}
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9E2B25">03</span>
 <h2 style="margin: 6px 0 20px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Request a time</h2>
 <p style="margin: 0; font-size: 16px; color: #3A3A36"><strong>Saturdays &amp; Sundays</strong><br>Weekdays after 7:00 pm, when possible</p>
-<p style="margin: 14px 0 0; font-size: 14px; color: #5A5A54">First come, first served. Your time is confirmed when I reply. You'll get a copy of your request by email.</p>
+<p style="margin: 14px 0 0; font-size: 14px; color: #5A5A54">Pick an open slot on my calendar. First come, first served — I confirm each booking, and you'll get a confirmation email.</p>
 </div>
 <form class="s" aria-label="Booking request" onsubmit="return false" style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px">
 <fieldset style="grid-column: 1 / -1; border: 1px solid #D6D6D0; padding: 20px 22px; margin: 0">
-<legend style="padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4A4A45">Health check — tick any that apply</legend>
+<legend style="padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4A4A45">Health check <span class="req">*</span> — tick any that apply</legend>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="I am pregnant" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">I am pregnant</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Surgery, a fracture or a serious injury in the last 3 months" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Surgery, a fracture or a serious injury in the last 3 months</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Fever, flu or a contagious illness right now" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Fever, flu or a contagious illness right now</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="History of blood clots or deep vein thrombosis" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">History of blood clots or deep vein thrombosis</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Uncontrolled high blood pressure or a heart condition" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Uncontrolled high blood pressure or a heart condition</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Osteoporosis or brittle bones" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Osteoporosis or brittle bones</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Currently having cancer treatment" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Currently having cancer treatment</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Open wounds, burns or a skin infection" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Open wounds, burns or a skin infection</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="A slipped disc, or back or neck problems" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">A slipped disc, or back or neck problems</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Taking blood-thinning medicine" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Taking blood-thinning medicine</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Diabetes" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Diabetes</label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 700; color: #161616; padding: 10px 0 0; border-top: 1px solid #E4E4DE; margin-top: 8px"><input type="checkbox" id="s-none" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">None of these apply to me</label>
 <p id="s-block" role="alert" style="display: none; margin: 14px 0 0; padding: 14px 16px; background: #F7E4E2; color: #701C18; font-size: 15px">Thai massage isn't recommended for you right now. Please check with your doctor first — you're very welcome to book once they say it's fine.</p>
 <p style="margin: 12px 0 0; font-size: 13px; color: #5A5A54">This list is a guide, not medical advice. If you're unsure about anything, please ask your doctor before booking.</p>
 </fieldset>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-name">Name</label><input id="s-name" type="text" autocomplete="name" required></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-phone">Phone / WhatsApp</label><input id="s-phone" type="tel" autocomplete="tel"></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-area">Area in Singapore</label><input id="s-area" type="text" placeholder="e.g. Tampines"></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dur">Length</label><select id="s-dur"><option value="90 minutes">90 minutes</option><option value="120 minutes">120 minutes</option></select></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dates">Preferred dates &amp; times</label><input id="s-dates" type="text" placeholder="e.g. Sat 14 Dec, 3 pm"></div>
-<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px"><label for="s-notes">Anything else I should know?</label><textarea id="s-notes" rows="2" placeholder="Areas to focus on or avoid…"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-name">Name <span class="req">*</span></label><input id="s-name" type="text" autocomplete="name" required placeholder=" "></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-email">Email <span class="req">*</span></label><input id="s-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-phone">Mobile / WhatsApp <span class="req">*</span></label><div style="display: flex; align-items: flex-end; gap: 8px"><input id="s-cc" type="tel" inputmode="tel" autocomplete="tel-country-code" value="+65" aria-label="Country code" style="width: 64px; flex: none; font-weight: 700"><input id="s-phone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="9123 4567"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-area">Area in Singapore <span class="req">*</span></label><input id="s-area" type="text" required placeholder="e.g. Tampines"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dur">Length <span class="req">*</span></label><select id="s-dur"><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px"><label for="s-notes">Anything else I should know? (optional)</label><textarea id="s-notes" rows="2" placeholder="Areas to focus on or avoid…"></textarea></div>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; color: #5A5A54"><span class="req">*</span> Required</p>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a id="send" href="#" aria-disabled="true" style="display: inline-block; background: #9E2B25; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 16px 30px; opacity: 0.4; pointer-events: none">Send request by email →</a>
-<span id="s-hint" style="font-size: 14px; color: #5A5A54">Complete the health check, your name and email first.</span>
+<a id="cal" href="#" target="_blank" rel="noopener" aria-disabled="true" style="display: inline-block; background: #9E2B25; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 16px 30px; opacity: 0.4; pointer-events: none">Pick a time on my calendar →</a>
+<span id="s-hint" style="font-size: 14px; color: #5A5A54">Fill in the required fields marked * to continue.</span>
 </div>
+<details style="grid-column: 1 / -1; border-top: 1px solid #E4E4DE; padding-top: 16px">
+<summary style="cursor: pointer; font-size: 15px; font-weight: 700; color: #4A4A45; padding: 8px 0">Prefer to request by email instead?</summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px; margin-top: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dt1">Preferred date &amp; time <span class="req">*</span></label><input id="s-dt1" type="datetime-local" step="1800"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dt2">Second choice (optional)</label><input id="s-dt2" type="datetime-local" step="1800"></div>
+<p id="s-time-note" style="display: none; margin: 0; align-self: end; font-size: 14px; color: #9E2B25">Heads up: on weekdays I'm usually free only after 7:00 pm, so this time may not work. You can still send the request.</p>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a id="send" href="#" aria-disabled="true" style="display: inline-block; background: #161616; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 14px 26px; opacity: 0.4; pointer-events: none">Send request by email →</a>
+<span id="s-hint2" style="font-size: 14px; color: #5A5A54">Choose a preferred date &amp; time first.</span>
+</div>
+</div>
+</details>
 </form>
+
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
 </section>
 
 <footer style="background: #161616; color: #D6D6D0">
@@ -104,7 +126,14 @@ a{color:#9E2B25}a:hover{color:#701C18}
 </div>
 <script>
 var EMAIL = 'sankar.balasubramaniam@gmail.com';
+var CAL = 'https://cal.com/elephant-walk/thai-massage-';   // + 90 or 120
 function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function pad(n){return (n<10?'0':'')+n;}
+(function(){var d=new Date();d.setDate(d.getDate()+1);var m=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T00:00';['s-dt1','s-dt2'].forEach(function(id){document.getElementById(id).min=m;});})();
+function fmt(val){if(!val)return '';var d=new Date(val);return d.toLocaleString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});}
+function outside(val){if(!val)return false;var d=new Date(val),day=d.getDay();return day>=1&&day<=5&&d.getHours()<19;}
+function phoneOk(){var cc=v('s-cc').replace(/\s/g,''),n=v('s-phone').replace(/[\s\-()]/g,'');if(!/^\+\d{1,4}$/.test(cc))return false;return cc==='+65'?/^[3689]\d{7}$/.test(n):/^\d{6,14}$/.test(n);}
+function setBtn(btn,ok){btn.style.opacity=ok?'1':'0.4';btn.style.pointerEvents=ok?'auto':'none';btn.setAttribute('aria-disabled',ok?'false':'true');}
 function build(){
   var boxes=[].slice.call(document.querySelectorAll('.hc'));
   var ticked=boxes.filter(function(b){return b.checked;});
@@ -112,13 +141,29 @@ function build(){
   if(ticked.length){none.checked=false;}
   var blocked=ticked.some(function(b){return b.dataset.block==='1';});
   document.getElementById('s-block').style.display=blocked?'block':'none';
-  var healthDone=ticked.length>0||none.checked;
-  var ok=healthDone&&!blocked&&v('s-name')&&/.+@.+\..+/.test(v('s-email'));
-  var btn=document.getElementById('send');
-  btn.style.opacity=ok?'1':'0.4';btn.style.pointerEvents=ok?'auto':'none';btn.setAttribute('aria-disabled',ok?'false':'true');
-  document.getElementById('s-hint').textContent=blocked?'Booking is paused because of the health check above.':(ok?'This opens your email app with a copy sent to you too.':'Complete the health check, your name and email first.');
+  var badTime=outside(v('s-dt1'))||outside(v('s-dt2'));
+  document.getElementById('s-time-note').style.display=badTime?'block':'none';
+  var missing=[];
+  if(!(ticked.length>0||none.checked))missing.push('health check');
+  if(!v('s-name'))missing.push('name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('s-email')))missing.push('email');
+  if(!phoneOk())missing.push(v('s-cc').replace(/\s/g,'')==='+65'?'mobile number (8 digits)':'mobile number');
+  if(!v('s-area'))missing.push('area');
+  var ok=!blocked&&missing.length===0;
   var health=ticked.length?ticked.map(function(b){return '- '+b.value;}).join('\n'):'None of the listed conditions apply';
-  var body=['Hi Sankar, I would like to request a Thai massage session.','','Name: '+v('s-name'),'Email: '+v('s-email'),'Phone / WhatsApp: '+v('s-phone'),'Area: '+v('s-area'),'Preferred dates/times: '+v('s-dates'),'Session length: '+v('s-dur'),'','Health check:',health,'','Notes: '+v('s-notes'),'','I understand there is no fee, and that I give what I like to charity after the session.'].join('\n');
+  var phone=v('s-cc')+' '+v('s-phone');
+  var mins=v('s-dur');
+  // calendar link with details prefilled
+  var notes=['Mobile / WhatsApp: '+phone,'Area: '+v('s-area'),'Health check:',health].concat(v('s-notes')?['Notes: '+v('s-notes')]:[]).join('\n');
+  var cal=document.getElementById('cal');
+  setBtn(cal,ok);
+  cal.href=CAL+mins+'?name='+encodeURIComponent(v('s-name'))+'&email='+encodeURIComponent(v('s-email'))+'&notes='+encodeURIComponent(notes);
+  document.getElementById('s-hint').textContent=blocked?'Booking is paused because of the health check above.':(ok?'Opens my calendar with your details filled in.':'Still needed: '+missing.join(', ')+'.');
+  // email fallback
+  var okMail=ok&&!!v('s-dt1');
+  var btn=document.getElementById('send'); setBtn(btn,okMail);
+  document.getElementById('s-hint2').textContent=!ok?'Complete the required fields above first.':(!v('s-dt1')?'Choose a preferred date & time first.':(badTime?'Ready to send. (Note the weekday-time heads-up.)':'Opens your email app, with a copy sent to you too.'));
+  var body=['Hi Sankar, I would like to request a Thai massage session.','','Name: '+v('s-name'),'Email: '+v('s-email'),'Mobile / WhatsApp: '+phone,'Area: '+v('s-area'),'Preferred date & time: '+fmt(v('s-dt1')),'Second choice: '+(fmt(v('s-dt2'))||'-'),'Session length: '+mins+' minutes'+(badTime?'\n(Note: a chosen time is on a weekday before 7 pm.)':''),'','Health check:',health,'','Notes: '+(v('s-notes')||'-'),'','I understand there is no fee, and that I give what I like to charity after the session.'].join('\n');
   var subj='Elephant Walk massage request'+(v('s-name')?' - '+v('s-name'):'');
   btn.href='mailto:'+EMAIL+'?cc='+encodeURIComponent(v('s-email'))+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
 }
