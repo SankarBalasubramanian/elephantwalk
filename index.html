@@ -21,106 +21,121 @@
 <meta name="twitter:image" content="https://elephantwalk.vercel.app/og-image.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Noto+Serif+Thai:wght@500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAFAF7}
-a{color:#9E2B25}a:hover{color:#701C18}
-.s input,.s select,.s textarea{font:inherit;color:#161616;background:transparent;border:0;border-bottom:1px solid #8A8A84;border-radius:0;padding:10px 2px;min-height:46px;box-sizing:border-box;width:100%}
-.s input:focus,.s select:focus,.s textarea:focus{outline:none;border-bottom:2px solid #9E2B25}
-.s label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4A4A45}
-.req{color:#9E2B25}
-.s input:invalid:not(:placeholder-shown){border-bottom-color:#9E2B25}
+:root{--rice:#FAFAF7;--ink:#161616;--mute:#4A4A45;--mute2:#5A5A54;--body:#3A3A36;--line:#D6D6D0;--line2:#E4E4DE;--field:#8A8A84;--red:#9E2B25;--red-dk:#701C18;--alert-bg:#F7E4E2;--pink:#F0C2BE;--on-red:#FAFAF7;--foot-bg:#161616;--foot-fg:#D6D6D0;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--rice:#151413;--ink:#ECEAE3;--mute:#B4B1A8;--mute2:#A29F96;--body:#CFCCC3;--line:#3A3834;--line2:#2C2B28;--field:#77746C;--red:#E06A5F;--red-dk:#F29A90;--alert-bg:#3B1C19;--pink:#F0C2BE;--on-red:#151413;--foot-bg:#0D0C0B;--foot-fg:#A29F96;color-scheme:dark}}
+:root[data-theme=dark]{--rice:#151413;--ink:#ECEAE3;--mute:#B4B1A8;--mute2:#A29F96;--body:#CFCCC3;--line:#3A3834;--line2:#2C2B28;--field:#77746C;--red:#E06A5F;--red-dk:#F29A90;--alert-bg:#3B1C19;--pink:#F0C2BE;--on-red:#151413;--foot-bg:#0D0C0B;--foot-fg:#A29F96;color-scheme:dark}
+body,body>div,header,footer,.s input,.s select,.s textarea{transition:background-color .3s,color .3s}
+.s select option{background:var(--rice);color:var(--ink)}
+.tt{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;align-self:center}
+.tt:hover{border-color:var(--red);color:var(--red)}
+.tt svg{width:18px;height:18px}
+.tt .sun{display:none}
+:root[data-theme=dark] .tt .sun{display:block}:root[data-theme=dark] .tt .moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .tt .sun{display:block}:root:not([data-theme=light]) .tt .moon{display:none}}
+body{margin:0;background:var(--rice)}
+a{color:var(--red)}a:hover{color:var(--red-dk)}
+.s input,.s select,.s textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--field);border-radius:0;padding:10px 2px;min-height:46px;box-sizing:border-box;width:100%}
+.s input:focus,.s select:focus,.s textarea:focus{outline:none;border-bottom:2px solid var(--red)}
+.s label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.req{color:var(--red)}
+.s input:invalid:not(:placeholder-shown){border-bottom-color:var(--red)}
 .rot{display:inline-block;transition:opacity .5s ease,transform .5s ease}
 .rot.out{opacity:0;transform:translateY(-14px)}
 .rot.in{opacity:0;transform:translateY(14px);transition:none}
-.rot-dots span{width:8px;height:8px;border-radius:50%;background:#D6D6D0;transition:background .3s}
-.rot-dots span.on{background:#9E2B25}
+.rot-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
+.rot-dots span.on{background:var(--red)}
 @media (prefers-reduced-motion: reduce){.rot{transition:none}}
 .deco{position:relative;overflow:hidden}
 .deco>*:not(.bgel){position:relative;z-index:1}
 .bgel{position:absolute;z-index:0;pointer-events:none;stroke-width:1.4}
 .bgel use{stroke-width:1.4}
-.bg-hero{right:-40px;bottom:28px;width:min(560px,70vw);color:#9E2B25;opacity:.14}
-.bg-walk{left:24px;bottom:36px;width:min(260px,60vw);color:#161616;opacity:.16}
-.bg-kin{right:8px;bottom:6px;width:min(380px,75vw);color:#9E2B25;opacity:.14}
+.bg-hero{right:-40px;bottom:28px;width:min(560px,70vw);color:var(--red);opacity:.14}
+.bg-walk{left:24px;bottom:36px;width:min(260px,60vw);color:var(--ink);opacity:.16}
+.bg-kin{right:8px;bottom:6px;width:min(380px,75vw);color:var(--red);opacity:.14}
 @media (max-width:700px){.bg-hero{right:-60px;bottom:12px;opacity:.10}.bg-walk{bottom:20px;opacity:.12}.bg-kin{opacity:.10}}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .bgel{filter:brightness(1.25) opacity(1.6)}}
+:root[data-theme=dark] .bgel{filter:brightness(1.25) opacity(1.6)}
 </style>
+<script>try{var t=localStorage.getItem('ew-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="el" viewBox="4 18 58 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M10 40C10 27 19 20 31 20C38 20 43 22 46 25C50 23 55 25 57 30C58 33 58 36 57 39C57 44 58 48 60 50C61 51 61 53 59 53"/><path vector-effect="non-scaling-stroke" d="M10 40L12.5 54"/><path vector-effect="non-scaling-stroke" d="M17 46L18 54"/><path vector-effect="non-scaling-stroke" d="M17 46C25 48 34 48 40 46"/><path vector-effect="non-scaling-stroke" d="M40 46L42 54"/><path vector-effect="non-scaling-stroke" d="M51 40L51.5 54"/><path vector-effect="non-scaling-stroke" d="M52 40C54 42 56 42 57.5 40.5"/><path vector-effect="non-scaling-stroke" d="M45 26C40 28 40 37 46 39C49 37 49 31 47 27"/><path vector-effect="non-scaling-stroke" d="M10 34C7 35 6 38 7 41"/><circle cx="51" cy="30.5" r="1.4" fill="currentColor" stroke="none"/></symbol></svg>
-<div style="font-family: Manrope, system-ui, sans-serif; background: #FAFAF7; color: #161616; line-height: 1.65; font-size: 17px">
+<div style="font-family: Manrope, system-ui, sans-serif; background: var(--rice); color: var(--ink); line-height: 1.65; font-size: 17px">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #161616">
-<span style="display: flex; align-items: center; gap: 10px"><svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="#9E2B25" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40C10 27 19 20 31 20C38 20 43 22 46 25C50 23 55 25 57 30C58 33 58 36 57 39C57 44 58 48 60 50C61 51 61 53 59 53"/><path d="M10 40L12.5 54"/><path d="M17 46L18 54"/><path d="M17 46C25 48 34 48 40 46"/><path d="M40 46L42 54"/><path d="M51 40L51.5 54"/><path d="M52 40C54 42 56 42 57.5 40.5"/><path d="M45 26C40 28 40 37 46 39C49 37 49 31 47 27"/><path d="M10 34C7 35 6 38 7 41"/><path d="M4 57H24M30 57H62" stroke-dasharray="0"/><circle cx="51" cy="30.5" r="1.4" fill="#9E2B25" stroke="none"/></svg><span style="font-family: 'Instrument Serif', serif; font-size: 30px">Elephant <em style="color: #9E2B25">Walk</em></span></span>
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--ink)">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" style="color: var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40C10 27 19 20 31 20C38 20 43 22 46 25C50 23 55 25 57 30C58 33 58 36 57 39C57 44 58 48 60 50C61 51 61 53 59 53"/><path d="M10 40L12.5 54"/><path d="M17 46L18 54"/><path d="M17 46C25 48 34 48 40 46"/><path d="M40 46L42 54"/><path d="M51 40L51.5 54"/><path d="M52 40C54 42 56 42 57.5 40.5"/><path d="M45 26C40 28 40 37 46 39C49 37 49 31 47 27"/><path d="M10 34C7 35 6 38 7 41"/><path d="M4 57H24M30 57H62" stroke-dasharray="0"/><circle cx="51" cy="30.5" r="1.4" fill="currentColor" stroke="none"/></svg><span style="font-family: 'Instrument Serif', serif; font-size: 30px">Elephant <em style="color: var(--red)">Walk</em></span></span>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14px; font-weight: 500">
-<a href="#s-1" style="color: #161616; text-decoration: none; padding: 10px 0">01 Session</a>
-<a href="#s-2" style="color: #161616; text-decoration: none; padding: 10px 0">02 Charity</a>
-<a href="#s-3" style="color: #9E2B25; text-decoration: none; padding: 10px 0; font-weight: 700">03 Book →</a>
+<a href="#s-1" style="color: var(--ink); text-decoration: none; padding: 10px 0">01 Session</a>
+<a href="#s-2" style="color: var(--ink); text-decoration: none; padding: 10px 0">02 Charity</a>
+<a href="#s-3" style="color: var(--red); text-decoration: none; padding: 10px 0; font-weight: 700">03 Book →</a>
+<button type="button" class="tt" id="tt" aria-label="Switch light or dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </nav>
 </header>
 
 <section id="top" class="deco" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 80px">
 <svg class="bgel bg-hero" viewBox="0 0 240 150" aria-hidden="true"><use href="#el" x="20" y="0" width="210" height="138"/><path d="M0 140H120M140 140H240" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-<p style="margin: 0 0 20px; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9E2B25">Traditional Thai massage · at your home</p>
+<p style="margin: 0 0 20px; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red)">Traditional Thai massage · at your home</p>
 <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -1px; max-width: 1050px">Thai massage for <span id="rot" class="rot" aria-live="off">the shoulders that carried <em>your whole week.</em></span></h1>
 <p class="rot-dots" aria-hidden="true" style="margin: 22px 0 0; display: flex; gap: 8px"></p>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; margin-top: 48px">
-<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3A3A36">Traditional Thai massage at your home, given the way an elephant walks: slow, solid and steady, at the pressure that feels right for you. Book a session, let go for 90 minutes or more, then give whatever you like to charity.</p>
-<a href="#s-3" style="background: #161616; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 16px 30px">Book a session</a>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: var(--body)">Traditional Thai massage at your home, given the way an elephant walks: slow, solid and steady, at the pressure that feels right for you. Book a session, let go for 90 minutes or more, then give whatever you like to charity.</p>
+<a href="#s-3" style="background: var(--ink); color: var(--rice); text-decoration: none; font-weight: 700; padding: 16px 30px">Book a session</a>
 </div>
 </section>
 
-<section id="s-1" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9E2B25">01</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">The session</h2></div>
+<section id="s-1" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--red)">01</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">The session</h2></div>
 <dl style="flex: 999 1 560px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px">
-<div><dt style="font-weight: 700">90–120 minutes</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">Full body, feet to head, slow and rhythmic.</dd></div>
-<div><dt style="font-weight: 700">Your own things</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">No oil. For hygiene, only your own mat or bed, sheet and pillow.</dd></div>
-<div><dt style="font-weight: 700">The elephant walk</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">Slow, rhythmic palm and thumb pressure along the sen lines, with assisted stretches.</dd></div>
-<div><dt style="font-weight: 700">At your home in Singapore</dt><dd style="margin: 4px 0 0; color: #4A4A45; font-size: 16px">Weekends, and some weekday evenings after 7 pm.</dd></div>
+<div><dt style="font-weight: 700">90–120 minutes</dt><dd style="margin: 4px 0 0; color: var(--mute); font-size: 16px">Full body, feet to head, slow and rhythmic.</dd></div>
+<div><dt style="font-weight: 700">Your own things</dt><dd style="margin: 4px 0 0; color: var(--mute); font-size: 16px">No oil. For hygiene, only your own mat or bed, sheet and pillow.</dd></div>
+<div><dt style="font-weight: 700">The elephant walk</dt><dd style="margin: 4px 0 0; color: var(--mute); font-size: 16px">Slow, rhythmic palm and thumb pressure along the sen lines, with assisted stretches.</dd></div>
+<div><dt style="font-weight: 700">At your home in Singapore</dt><dd style="margin: 4px 0 0; color: var(--mute); font-size: 16px">Weekends, and some weekday evenings after 7 pm.</dd></div>
 </dl>
 
-<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: var(--mute); text-decoration: none">Back to top ↑</a></p>
 </section>
 
-<section id="s-style" class="deco" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
+<section id="s-style" class="deco" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 40px">
 <svg class="bgel bg-walk" viewBox="0 0 300 80" aria-hidden="true"><use href="#el" x="196" y="2" width="100" height="66"/><use href="#el" x="104" y="16" width="80" height="52"/><use href="#el" x="40" y="34" width="52" height="34"/><path d="M0 70H300" stroke="currentColor" stroke-linecap="round" stroke-dasharray="2 6" vector-effect="non-scaling-stroke"/></svg>
-<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9E2B25">—</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Northern-style Thai massage</h2></div>
-<div style="flex: 999 1 560px; min-width: 0; color: #3A3A36">
-<p style="margin: 0 0 16px; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.3; color: #161616">The gentle, flowing style of Chiang Mai: slow stretches, palm and thumb pressure along the body's energy lines, and steady compressions that open, balance and relax.</p>
+<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--red)">—</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Northern-style Thai massage</h2></div>
+<div style="flex: 999 1 560px; min-width: 0; color: var(--body)">
+<p style="margin: 0 0 16px; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.3; color: var(--ink)">The gentle, flowing style of Chiang Mai: slow stretches, palm and thumb pressure along the body's energy lines, and steady compressions that open, balance and relax.</p>
 <p style="margin: 0 0 12px">It is done fully clothed and without oil. Instead of rubbing the skin, I use my body weight through palms, thumbs, forearms, knees and feet, moving in a steady rhythm from your feet to your head.</p>
 <p style="margin: 0">Often called "lazy person's yoga", it leaves the body looser and the mind quieter — you simply breathe and let go.</p>
 </div>
 
-<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: var(--mute); text-decoration: none">Back to top ↑</a></p>
 </section>
 
-<section id="s-2" class="deco" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
+<section id="s-2" class="deco" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 40px">
 <svg class="bgel bg-kin" viewBox="0 0 260 130" aria-hidden="true"><use href="#el" x="70" y="0" width="185" height="121"/><use href="#el" x="0" y="62" width="90" height="59"/><path d="M0 124H260" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9E2B25">02</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Give what you like</h2></div>
+<div style="flex: 1 1 220px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--red)">02</span><h2 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Give what you like</h2></div>
 <div style="flex: 999 1 560px; min-width: 0">
 <ol style="margin: 0 0 28px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px">
-<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Book.</div><div style="font-size: 16px; color: #4A4A45">Pick a time on my calendar; I confirm your slot.</div></li>
-<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Unwind.</div><div style="font-size: 16px; color: #4A4A45">A full massage in your own home.</div></li>
-<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Give.</div><div style="font-size: 16px; color: #4A4A45">Donate as much as you like to the charity I share after your massage.</div></li>
+<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Book.</div><div style="font-size: 16px; color: var(--mute)">Pick a time on my calendar; I confirm your slot.</div></li>
+<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Unwind.</div><div style="font-size: 16px; color: var(--mute)">A full massage in your own home.</div></li>
+<li><div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.1">Give.</div><div style="font-size: 16px; color: var(--mute)">Donate as much as you like to the charity I share after your massage.</div></li>
 </ol>
-<p style="margin: 0; color: #4A4A45">There is no fee and no fixed price, and you never pay me. I'm a certified Thai massage practitioner doing this for charity and to keep growing in the work — for me, the reward is knowing you truly rested.</p>
+<p style="margin: 0; color: var(--mute)">There is no fee and no fixed price, and you never pay me. I'm a certified Thai massage practitioner doing this for charity and to keep growing in the work — for me, the reward is knowing you truly rested.</p>
 </div>
 
-<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: var(--mute); text-decoration: none">Back to top ↑</a></p>
 </section>
 
-<section id="s-3" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; border-top: 1px solid #D6D6D0; display: flex; flex-wrap: wrap; gap: 40px">
+<section id="s-3" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 220px; min-width: 0">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9E2B25">03</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--red)">03</span>
 <h2 style="margin: 6px 0 20px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.1">Request a time</h2>
-<p style="margin: 0; font-size: 16px; color: #3A3A36"><strong>Saturdays &amp; Sundays</strong><br>Weekdays after 7:00 pm, when possible</p>
-<p style="margin: 14px 0 0; font-size: 14px; color: #5A5A54">Pick an open slot on my calendar. First come, first served — I confirm each booking, and you'll get a confirmation email.</p>
+<p style="margin: 0; font-size: 16px; color: var(--body)"><strong>Saturdays &amp; Sundays</strong><br>Weekdays after 7:00 pm, when possible</p>
+<p style="margin: 14px 0 0; font-size: 14px; color: var(--mute2)">Pick an open slot on my calendar. First come, first served — I confirm each booking, and you'll get a confirmation email.</p>
 </div>
 <form class="s" aria-label="Booking request" onsubmit="return false" style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px">
-<fieldset style="grid-column: 1 / -1; border: 1px solid #D6D6D0; padding: 20px 22px; margin: 0">
-<legend style="padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4A4A45">Health check <span class="req">*</span> — tick any that apply</legend>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="I am pregnant" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">I am pregnant</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Surgery, a fracture or a serious injury in the last 3 months" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Surgery, a fracture or a serious injury in the last 3 months</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Fever, flu or a contagious illness right now" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Fever, flu or a contagious illness right now</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="History of blood clots or deep vein thrombosis" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">History of blood clots or deep vein thrombosis</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Uncontrolled high blood pressure or a heart condition" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Uncontrolled high blood pressure or a heart condition</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Osteoporosis or brittle bones" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Osteoporosis or brittle bones</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Currently having cancer treatment" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Currently having cancer treatment</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Open wounds, burns or a skin infection" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Open wounds, burns or a skin infection</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="A slipped disc, or back or neck problems" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">A slipped disc, or back or neck problems</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Taking blood-thinning medicine" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Taking blood-thinning medicine</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #161616; padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Diabetes" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">Diabetes</label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 700; color: #161616; padding: 10px 0 0; border-top: 1px solid #E4E4DE; margin-top: 8px"><input type="checkbox" id="s-none" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: #9E2B25">None of these apply to me</label>
-<p id="s-block" role="alert" style="display: none; margin: 14px 0 0; padding: 14px 16px; background: #F7E4E2; color: #701C18; font-size: 15px">Thai massage isn't recommended for you right now. Please check with your doctor first — you're very welcome to book once they say it's fine.</p>
-<p style="margin: 12px 0 0; font-size: 13px; color: #5A5A54">This list is a guide, not medical advice. If you're unsure about anything, please ask your doctor before booking.</p>
+<fieldset style="grid-column: 1 / -1; border: 1px solid var(--line); padding: 20px 22px; margin: 0">
+<legend style="padding: 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--mute)">Health check <span class="req">*</span> — tick any that apply</legend>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="I am pregnant" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">I am pregnant</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Surgery, a fracture or a serious injury in the last 3 months" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Surgery, a fracture or a serious injury in the last 3 months</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Fever, flu or a contagious illness right now" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Fever, flu or a contagious illness right now</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="History of blood clots or deep vein thrombosis" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">History of blood clots or deep vein thrombosis</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Uncontrolled high blood pressure or a heart condition" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Uncontrolled high blood pressure or a heart condition</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Osteoporosis or brittle bones" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Osteoporosis or brittle bones</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Currently having cancer treatment" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Currently having cancer treatment</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="1" value="Open wounds, burns or a skin infection" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Open wounds, burns or a skin infection</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="A slipped disc, or back or neck problems" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">A slipped disc, or back or neck problems</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Taking blood-thinning medicine" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Taking blood-thinning medicine</label><label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink); padding: 6px 0"><input type="checkbox" class="hc" data-block="0" value="Diabetes" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">Diabetes</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--ink); padding: 10px 0 0; border-top: 1px solid var(--line2); margin-top: 8px"><input type="checkbox" id="s-none" style="width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; accent-color: var(--red)">None of these apply to me</label>
+<p id="s-block" role="alert" style="display: none; margin: 14px 0 0; padding: 14px 16px; background: var(--alert-bg); color: var(--red-dk); font-size: 15px">Thai massage isn't recommended for you right now. Please check with your doctor first — you're very welcome to book once they say it's fine.</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--mute2)">This list is a guide, not medical advice. If you're unsure about anything, please ask your doctor before booking.</p>
 </fieldset>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-name">Name <span class="req">*</span></label><input id="s-name" type="text" autocomplete="name" required placeholder=" "></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-email">Email <span class="req">*</span></label><input id="s-email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>
@@ -128,32 +143,32 @@ a{color:#9E2B25}a:hover{color:#701C18}
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-area">Area in Singapore <span class="req">*</span></label><input id="s-area" type="text" required placeholder="e.g. Tampines"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dur">Length <span class="req">*</span></label><select id="s-dur"><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div>
 <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px"><label for="s-notes">Anything else I should know? (optional)</label><textarea id="s-notes" rows="2" placeholder="Areas to focus on or avoid…"></textarea></div>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; color: #5A5A54"><span class="req">*</span> Required</p>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--mute2)"><span class="req">*</span> Required</p>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a id="cal" href="#" target="_blank" rel="noopener" aria-disabled="true" style="display: inline-block; background: #9E2B25; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 16px 30px; opacity: 0.4; pointer-events: none">Pick a time on my calendar →</a>
-<span id="s-hint" style="font-size: 14px; color: #5A5A54">Fill in the required fields marked * to continue.</span>
+<a id="cal" href="#" target="_blank" rel="noopener" aria-disabled="true" style="display: inline-block; background: var(--red); color: var(--on-red); text-decoration: none; font-weight: 700; padding: 16px 30px; opacity: 0.4; pointer-events: none">Pick a time on my calendar →</a>
+<span id="s-hint" style="font-size: 14px; color: var(--mute2)">Fill in the required fields marked * to continue.</span>
 </div>
-<details style="grid-column: 1 / -1; border-top: 1px solid #E4E4DE; padding-top: 16px">
-<summary style="cursor: pointer; font-size: 15px; font-weight: 700; color: #4A4A45; padding: 8px 0">Prefer to request by email instead?</summary>
+<details style="grid-column: 1 / -1; border-top: 1px solid var(--line2); padding-top: 16px">
+<summary style="cursor: pointer; font-size: 15px; font-weight: 700; color: var(--mute); padding: 8px 0">Prefer to request by email instead?</summary>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px; margin-top: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dt1">Preferred date &amp; time <span class="req">*</span></label><input id="s-dt1" type="datetime-local" step="1800"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="s-dt2">Second choice (optional)</label><input id="s-dt2" type="datetime-local" step="1800"></div>
-<p id="s-time-note" style="display: none; margin: 0; align-self: end; font-size: 14px; color: #9E2B25">Heads up: on weekdays I'm usually free only after 7:00 pm, so this time may not work. You can still send the request.</p>
+<p id="s-time-note" style="display: none; margin: 0; align-self: end; font-size: 14px; color: var(--red)">Heads up: on weekdays I'm usually free only after 7:00 pm, so this time may not work. You can still send the request.</p>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a id="send" href="#" aria-disabled="true" style="display: inline-block; background: #161616; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 14px 26px; opacity: 0.4; pointer-events: none">Send request by email →</a>
-<span id="s-hint2" style="font-size: 14px; color: #5A5A54">Choose a preferred date &amp; time first.</span>
+<a id="send" href="#" aria-disabled="true" style="display: inline-block; background: var(--ink); color: var(--rice); text-decoration: none; font-weight: 700; padding: 14px 26px; opacity: 0.4; pointer-events: none">Send request by email →</a>
+<span id="s-hint2" style="font-size: 14px; color: var(--mute2)">Choose a preferred date &amp; time first.</span>
 </div>
 </div>
 </details>
 </form>
 
-<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: #4A4A45; text-decoration: none">Back to top ↑</a></p>
+<p style="flex-basis: 100%; margin: 8px 0 0; text-align: right"><a href="#top" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 700; color: var(--mute); text-decoration: none">Back to top ↑</a></p>
 </section>
 
-<footer style="background: #161616; color: #D6D6D0">
+<footer style="background: var(--foot-bg); color: var(--foot-fg)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">
 <span>Elephant Walk by Sankar · Traditional, strictly non-sexual Thai massage · Singapore</span>
-<a href="mailto:elephantwalk.onme@gmail.com" style="color: #F0C2BE">elephantwalk.onme@gmail.com</a>
+<a href="mailto:elephantwalk.onme@gmail.com" style="color: var(--pink)">elephantwalk.onme@gmail.com</a>
 </div>
 </footer>
 </div>
@@ -234,6 +249,14 @@ build();
   document.addEventListener('visibilitychange',function(){ document.hidden?clearInterval(timer):start(); });
   start();
 })();
+</script>
+<script>
+document.getElementById('tt').addEventListener('click',function(){
+  var r=document.documentElement, cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'), nx=cur==='dark'?'light':'dark';
+  var sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  if(nx===sys){r.removeAttribute('data-theme');try{localStorage.removeItem('ew-theme')}catch(e){}}
+  else{r.setAttribute('data-theme',nx);try{localStorage.setItem('ew-theme',nx)}catch(e){}}
+});
 </script>
 </body>
 </html>
