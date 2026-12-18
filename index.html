@@ -53,8 +53,8 @@ a{color:var(--red)}a:hover{color:var(--red-dk)}
 .bg-walk{left:24px;bottom:36px;width:min(260px,60vw);color:var(--ink);opacity:.16}
 .bg-kin{right:8px;bottom:6px;width:min(380px,75vw);color:var(--red);opacity:.14}
 @media (max-width:700px){.bg-hero{right:-60px;bottom:12px;opacity:.10}.bg-walk{bottom:20px;opacity:.12}.bg-kin{opacity:.10}}
-@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .bgel{filter:brightness(1.25) opacity(1.6)}}
-:root[data-theme=dark] .bgel{filter:brightness(1.25) opacity(1.6)}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .bg-hero,:root:not([data-theme=light]) .bg-kin{opacity:.24}:root:not([data-theme=light]) .bg-walk{opacity:.22}}
+:root[data-theme=dark] .bg-hero,:root[data-theme=dark] .bg-kin{opacity:.24}:root[data-theme=dark] .bg-walk{opacity:.22}
 </style>
 <script>try{var t=localStorage.getItem('ew-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
