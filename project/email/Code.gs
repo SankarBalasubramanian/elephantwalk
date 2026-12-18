@@ -11,7 +11,7 @@
  */
 
 // ---- Settings you can change -------------------------------------------
-var SECRET    = 'SET-IN-APPS-SCRIPT-ONLY'; // real key lives only in the deployed script; must match ?key= in the Cal.com webhook URL // must match ?key= in the Cal.com webhook URL
+var SECRET    = 'SET-IN-APPS-SCRIPT-ONLY'; // real key lives only in the deployed script; must match ?key= in the Cal.com webhook URL
 var FROM_NAME = 'Elephant Walk';
 var TIMEZONE  = 'Asia/Singapore';
 var SITE      = 'https://elephantwalk.vercel.app';
