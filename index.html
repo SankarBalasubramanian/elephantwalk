@@ -28,6 +28,12 @@ a{color:#9E2B25}a:hover{color:#701C18}
 .s label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4A4A45}
 .req{color:#9E2B25}
 .s input:invalid:not(:placeholder-shown){border-bottom-color:#9E2B25}
+.rot{display:inline-block;transition:opacity .5s ease,transform .5s ease}
+.rot.out{opacity:0;transform:translateY(-14px)}
+.rot.in{opacity:0;transform:translateY(14px);transition:none}
+.rot-dots span{width:8px;height:8px;border-radius:50%;background:#D6D6D0;transition:background .3s}
+.rot-dots span.on{background:#9E2B25}
+@media (prefers-reduced-motion: reduce){.rot{transition:none}}
 </style>
 </head>
 <body>
@@ -44,7 +50,8 @@ a{color:#9E2B25}a:hover{color:#701C18}
 
 <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 80px">
 <p style="margin: 0 0 20px; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9E2B25">Traditional Thai massage · at your home</p>
-<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -1px; max-width: 1050px">Thai massage for the shoulders that carried <em>your whole week.</em></h1>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: -1px; max-width: 1050px">Thai massage for <span id="rot" class="rot" aria-live="off">the shoulders that carried <em>your whole week.</em></span></h1>
+<p class="rot-dots" aria-hidden="true" style="margin: 22px 0 0; display: flex; gap: 8px"></p>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; margin-top: 48px">
 <p style="margin: 0; max-width: 520px; font-size: 18px; color: #3A3A36">Traditional Thai massage at your home, given the way an elephant walks: slow, heavy and steady. Book a session, let go for 90 minutes or more, then give whatever you like to charity.</p>
 <a href="#s-3" style="background: #161616; color: #FAFAF7; text-decoration: none; font-weight: 700; padding: 16px 30px">Book a session</a>
@@ -184,6 +191,37 @@ function build(){
 document.getElementById('s-none').addEventListener('change',function(){if(this.checked){document.querySelectorAll('.hc').forEach(function(b){b.checked=false;});}build();});
 document.querySelectorAll('input,select,textarea').forEach(function(e){e.addEventListener('input',build);e.addEventListener('change',build);});
 build();
+</script>
+<script>
+(function(){
+  var lines=[
+    'the shoulders that carried <em>your whole week.</em>',
+    'the neck that spent all day <em>bent over a screen.</em>',
+    'the legs that ran <em>the extra mile.</em>',
+    'the hands that care <em>for everyone else.</em>',
+    'the parents who <em>never get a break.</em>',
+    'the mind that <em>won\'t switch off.</em>',
+    'the back that worked <em>the long shift.</em>'
+  ];
+  var el=document.getElementById('rot'), dots=document.querySelector('.rot-dots'), i=0, timer;
+  if(!el) return;
+  var h1=el.parentNode, mh=0;
+  // reserve the tallest line's height so the page doesn't jump
+  function reserve(){ h1.style.minHeight=''; mh=0; lines.forEach(function(t){ el.innerHTML=t; mh=Math.max(mh,h1.offsetHeight); }); el.innerHTML=lines[i]; h1.style.minHeight=mh+'px'; }
+  lines.forEach(function(_,k){ var d=document.createElement('span'); if(k===0)d.className='on'; dots.appendChild(d); });
+  function show(n){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    i=n; [].forEach.call(dots.children,function(d,k){ d.className=k===i?'on':''; });
+    if(reduce){ el.innerHTML=lines[i]; return; }
+    el.classList.add('out');
+    setTimeout(function(){ el.innerHTML=lines[i]; el.classList.remove('out'); el.classList.add('in'); void el.offsetWidth; el.classList.remove('in'); },500);
+  }
+  function start(){ clearInterval(timer); timer=setInterval(function(){ show((i+1)%lines.length); },3500); }
+  reserve(); window.addEventListener('resize',reserve);
+  // pause while the tab is hidden
+  document.addEventListener('visibilitychange',function(){ document.hidden?clearInterval(timer):start(); });
+  start();
+})();
 </script>
 </body>
 </html>
